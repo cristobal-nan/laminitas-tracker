@@ -2,11 +2,11 @@
 
 # Laminitas Tracker (`album_tracker`)
 
-Aplicación móvil **100% offline** desarrollada en **Flutter y Dart** para gestionar las **980 láminas** del álbum **FIFA World Cup 2026** (48 selecciones + FWC), sin servidores externos ni cuentas de usuario obligatorias.
+Aplicación móvil **offline** desarrollada en **Flutter y Dart** para gestionar las **980 láminas** del álbum **FIFA World Cup 2026** (48 selecciones + FWC), sin servidores externos ni cuentas de usuario obligatorias. Nace para resolver fricciones reales del intercambio presencial entre coleccionistas (listas inconsistentes en WhatsApp, láminas reservadas, reemplazos del *Update Set* y personas que usan distintas apps).
 
-Además del control clásico de colección, incorpora un **protocolo binario de interoperabilidad QR** compatible con aplicaciones de terceros, un **motor de reglas para el Set de Actualización** (118 jugadores no convocados), soporte para variantes doradas y reservas granulares por lámina, comparador de listas de WhatsApp, control financiero de gastos y respaldo portable en texto (`LAMINITAS_BACKUP_V5`).
+Además del control clásico de colección, incorpora un **protocolo binario de interoperabilidad QR**, un **motor de reglas para el Set de Actualización** (118 jugadores no convocados), soporte para variantes doradas y reservas granulares por lámina, comparador de listas de WhatsApp, control financiero de gastos y respaldo portable en texto (`LAMINITAS_BACKUP_V5`).
 
-**Versión actual:** `1.9.0+138` · **Plataforma objetivo:** Android · **Descarga:** [APK v1.9.0 en GitHub Releases](https://github.com/cristobal-nan/laminitas-tracker/releases/tag/v1.9.0)
+**Versión actual:** `1.9.0+138` · **Plataforma:** Android (probada y publicada; iOS no validado) · **Descarga:** [APK v1.9.0 en GitHub Releases](https://github.com/cristobal-nan/laminitas-tracker/releases/tag/v1.9.0)
 
 ---
 
@@ -52,7 +52,7 @@ Además del control clásico de colección, incorpora un **protocolo binario de 
 ## Características principales
 
 - **Catálogo completo offline (980 láminas):** 48 selecciones ordenadas por grupos + sección `FWC`, persistido localmente en **5 cajas Hive** (`teams_box`, `stickers_box`, `settings_box`, `transactions_box`, `swap_transactions_box`) con migraciones idempotentes al inicio.
-- **Interoperabilidad QR cross-app:** genera y escanea QRs de inventario (`⋋~...`) y de transacción (`;⋋~...`) compatibles con *Figuritas App*, tanto con la cámara (`mobile_scanner`) como importando capturas desde la galería (`image_picker`).
+- **Interoperabilidad QR cross-app:** genera y escanea QRs de inventario (`⋋~...`) y de transacción (`;⋋~...`) compatibles con *Figuritas App* (implementación independiente, sin afiliación ni garantía de compatibilidad con versiones futuras de aplicaciones de terceros), tanto con la cámara (`mobile_scanner`) como importando capturas desde la galería (`image_picker`).
 - **Motor de reglas del Set de Actualización (118 reemplazos):** soporta 4 modos configurables (`none`, `quarantine`, `quarantineSimple`, `exclusion`) mediante [`UpdateSetData`](lib/services/update_set_data.dart), alertando antes de pegar láminas de jugadores no convocados y recalculando automáticamente faltantes, repetidas y elegibilidad de intercambio.
 - **Variantes doradas y reservas granulares:** manejo independiente de copias doradas (`goldCount` para lámina #13 / modo promocional) y banderas por lámina (`isNotPastedYet`, `isExchangeableWhenNotPasted`, `isNotToExchange`, `wantsExtraCopy`) para proteger láminas reservadas al exportar o intercambiar.
 - **Comparador de listas de texto (WhatsApp):** analiza listas de texto plano para cruzar automáticamente qué láminas puedes entregar y cuáles te pueden dar.
@@ -115,11 +115,13 @@ Implementado en [`lib/services/export_service.dart`](lib/services/export_service
 
 ### Requisitos
 - **Flutter** estable con **Dart SDK `^3.7.2`**
-- **Android SDK** (minSdk 23 / compileSdk 36) o entorno macOS + Xcode si deseas compilar para iOS
+- **Android SDK** (`minSdk 23` / `compileSdk 36`). *Nota: la aplicación ha sido compilada y probada únicamente en Android; iOS no ha sido validado.*
 
 ### Instalación y ejecución local
 
 ```bash
+git clone https://github.com/cristobal-nan/laminitas-tracker.git
+cd laminitas-tracker
 flutter pub get
 flutter run
 ```
@@ -127,7 +129,7 @@ flutter run
 ### Validación y compilación
 
 ```bash
-flutter test                  # Ejecuta la suite de pruebas unitarias
+flutter test                  # Suite de pruebas unitarias (5/5 aprobadas al 26-11-2026)
 flutter analyze               # Análisis estático Dart/Flutter
 flutter build apk --release   # Genera APK de Android (firma debug por defecto en build.gradle.kts)
 ```

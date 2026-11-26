@@ -2,11 +2,11 @@
 
 # Laminitas Tracker (`album_tracker`)
 
-A **100% offline** mobile application built with **Flutter and Dart** to track all **980 stickers** of the **FIFA World Cup 2026** album (48 national teams + FWC), with no external servers or required user accounts.
+An **offline** mobile application built with **Flutter and Dart** to track all **980 stickers** of the **FIFA World Cup 2026** album (48 national teams + FWC), with no external servers or required user accounts. Built to solve real-world friction during in-person sticker swaps (inconsistent WhatsApp lists, reserved stickers, Update Set replacements, and collectors using different apps).
 
-Beyond basic checklist tracking, it features a **binary QR interoperability protocol** compatible with third-party apps, an **Update Set rule engine** for 118 uncalled players, golden variant and granular per-sticker reservation flags, a WhatsApp text-list comparator, collector expense tracking, and a portable text backup format (`LAMINITAS_BACKUP_V5`).
+Beyond basic checklist tracking, it features a **binary QR interoperability protocol**, an **Update Set rule engine** for 118 uncalled players, golden variant and granular per-sticker reservation flags, a WhatsApp text-list comparator, collector expense tracking, and a portable text backup format (`LAMINITAS_BACKUP_V5`).
 
-**Current version:** `1.9.0+138` · **Target platform:** Android · **Download:** [APK v1.9.0 on GitHub Releases](https://github.com/cristobal-nan/laminitas-tracker/releases/tag/v1.9.0)
+**Current version:** `1.9.0+138` · **Platform:** Android (tested & published; iOS not validated) · **Download:** [APK v1.9.0 on GitHub Releases](https://github.com/cristobal-nan/laminitas-tracker/releases/tag/v1.9.0)
 
 ---
 
@@ -52,7 +52,7 @@ Beyond basic checklist tracking, it features a **binary QR interoperability prot
 ## Key Features
 
 - **Full offline catalog (980 stickers):** 48 teams grouped by tournament groups plus `FWC`, persisted locally across **5 Hive boxes** (`teams_box`, `stickers_box`, `settings_box`, `transactions_box`, `swap_transactions_box`) with idempotent startup migrations.
-- **Cross-app QR interoperability:** encodes and scans profile QRs (`⋋~...`) and transaction QRs (`;⋋~...`) compatible with *Figuritas App*, supporting both live camera scanning (`mobile_scanner`) and gallery image imports (`image_picker`).
+- **Cross-app QR interoperability:** encodes and scans profile QRs (`⋋~...`) and transaction QRs (`;⋋~...`) compatible with *Figuritas App* (independent implementation, with no affiliation or compatibility guarantee across future versions of third-party apps), supporting both live camera scanning (`mobile_scanner`) and gallery image imports (`image_picker`).
 - **Update Set rule engine (118 replacements):** supports 4 configurable modes (`none`, `quarantine`, `quarantineSimple`, `exclusion`) backed by [`UpdateSetData`](lib/services/update_set_data.dart), warning before pasting uncalled players and automatically recalculating missing, duplicate, and trade-eligible counts.
 - **Golden variants & granular per-sticker flags:** independent tracking for golden copies (`goldCount` on sticker #13 / promotional mode) and fine-grained flags (`isNotPastedYet`, `isExchangeableWhenNotPasted`, `isNotToExchange`, `wantsExtraCopy`) to protect reserved stickers when exporting or trading.
 - **WhatsApp text-list comparator:** parses plain-text sticker lists to compute both *what I can give* and *what they can give* automatically.
@@ -115,11 +115,13 @@ Implemented in [`lib/services/export_service.dart`](lib/services/export_service.
 
 ### Requirements
 - Stable **Flutter** with **Dart SDK `^3.7.2`**
-- **Android SDK** (minSdk 23 / compileSdk 36), or macOS + Xcode if building for iOS
+- **Android SDK** (`minSdk 23` / `compileSdk 36`). *Note: built and tested exclusively on Android; iOS has not been validated.*
 
 ### Local Setup & Run
 
 ```bash
+git clone https://github.com/cristobal-nan/laminitas-tracker.git
+cd laminitas-tracker
 flutter pub get
 flutter run
 ```
@@ -127,7 +129,7 @@ flutter run
 ### Validation & Build
 
 ```bash
-flutter test                  # Run unit test suite
+flutter test                  # Unit test suite (5/5 passing as of 2026-11-26)
 flutter analyze               # Static Dart/Flutter analysis
 flutter build apk --release   # Build Android APK (uses debug signing by default in build.gradle.kts)
 ```
