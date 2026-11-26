@@ -1,4 +1,4 @@
-[Español](README.md) · **English** · [Portfolio case study](https://cristobal-nanjari.vercel.app/en/projects/collectibles-app)
+[Español](README.md) · **English** · [Portfolio case study](https://cristobal-nanjari.vercel.app/en/projects/collectibles-app) · [Download APK (Releases)](https://github.com/cristobal-nan/laminitas-tracker/releases)
 
 # Laminitas Tracker (`album_tracker`)
 
@@ -6,7 +6,7 @@ A **100% offline** mobile application built with **Flutter and Dart** to track a
 
 Beyond basic checklist tracking, it features a **binary QR interoperability protocol** compatible with third-party apps, an **Update Set rule engine** for 118 uncalled players, golden variant and granular per-sticker reservation flags, a WhatsApp text-list comparator, collector expense tracking, and a portable text backup format (`LAMINITAS_BACKUP_V5`).
 
-**Current version:** `1.9.0+138` · **Target platform:** Android (built and tested)
+**Current version:** `1.9.0+138` · **Target platform:** Android · **Download:** [APK v1.9.0 on GitHub Releases](https://github.com/cristobal-nan/laminitas-tracker/releases/tag/v1.9.0)
 
 ---
 

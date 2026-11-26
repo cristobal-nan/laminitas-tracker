@@ -1,4 +1,4 @@
-**Español** · [English](README.en.md) · [Caso de estudio en el portafolio](https://cristobal-nanjari.vercel.app/projects/collectibles-app)
+**Español** · [English](README.en.md) · [Caso de estudio en el portafolio](https://cristobal-nanjari.vercel.app/projects/collectibles-app) · [Descargar APK (Releases)](https://github.com/cristobal-nan/laminitas-tracker/releases)
 
 # Laminitas Tracker (`album_tracker`)
 
@@ -6,7 +6,7 @@ Aplicación móvil **100% offline** desarrollada en **Flutter y Dart** para gest
 
 Además del control clásico de colección, incorpora un **protocolo binario de interoperabilidad QR** compatible con aplicaciones de terceros, un **motor de reglas para el Set de Actualización** (118 jugadores no convocados), soporte para variantes doradas y reservas granulares por lámina, comparador de listas de WhatsApp, control financiero de gastos y respaldo portable en texto (`LAMINITAS_BACKUP_V5`).
 
-**Versión actual:** `1.9.0+138` · **Plataforma objetivo:** Android (compilada y probada)
+**Versión actual:** `1.9.0+138` · **Plataforma objetivo:** Android · **Descarga:** [APK v1.9.0 en GitHub Releases](https://github.com/cristobal-nan/laminitas-tracker/releases/tag/v1.9.0)
 
 ---
 
